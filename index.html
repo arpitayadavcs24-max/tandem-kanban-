@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tandem – Track your work, alone or with your team</title>
+<meta name="description" content="Tandem is a free Kanban board. Create your profile, add your tasks and team, and track progress with a live dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="6" height="20" rx="2" fill="#3b6fdc"/><rect x="10" y="3" width="6" height="13" rx="2" fill="#e8912d"/><rect x="18" y="3" width="6" height="8" rx="2" fill="#2f9e6b"/></svg>Tandem</a>
+  <div class="links"><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+  <div class="navr"><button class="btn" id="themeBtn" type="button">Dark mode</button><span id="navUser"></span></div>
+</nav>
+
+<main id="main">
+<div id="landing">
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <h1>Track your work, one card at a time.</h1>
+        <p>Tandem is a Kanban board for your tasks and your team. Create a profile in seconds, add what you need to do, and watch your progress build on a live dashboard.</p>
+        <ul class="ticks"><li>Free, with no sign-up server</li><li>Your data stays on your device</li><li>Works on phone, tablet and desktop</li></ul>
+      </div>
+      <div class="start" id="start">
+        <div id="profilesBox" hidden>
+          <h2>Welcome back</h2>
+          <div class="plist" id="plist"></div>
+          <h3>Or create a new profile</h3>
+        </div>
+        <h2 id="startTitle">Create your profile</h2>
+        <form id="startForm" novalidate>
+          <label><span>Your name</span><input type="text" id="sName" maxlength="40" autocomplete="name" required></label>
+          <label><span>Email <small>(optional)</small></span><input type="email" id="sEmail" maxlength="80" autocomplete="email"></label>
+          <label><span>Role <small>(optional)</small></span><input type="text" id="sRole" maxlength="40" placeholder="Student, designer, manager..."></label>
+          <label><span>Workspace name <small>(optional)</small></span><input type="text" id="sWs" maxlength="40" placeholder="My workspace"></label>
+          <p class="err" id="sErr" role="alert"></p>
+          <button class="btn primary big" type="submit">Create profile and open my board</button>
+          <p class="fine">No password needed. Your details are saved only in this browser and are never sent anywhere.</p>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap" id="features">
+    <h2 class="sec">Everything you need to stay on top of work</h2>
+    <div class="grid">
+      <article><h3>Your own board</h3><p>Three clear stages: To Do, In Progress and Done. Drag cards, tap the arrows or use the keyboard.</p></article>
+      <article><h3>Add your team</h3><p>Type in the names of the people you work with and assign tasks to them. Nothing is pre-filled.</p></article>
+      <article><h3>Live dashboard</h3><p>Completion, overdue work, sprint status and open tasks per person update the moment a card moves.</p></article>
+      <article><h3>Profiles and backup</h3><p>Several people can use one device, each with a private profile. Export a backup any time.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap narrow" id="faq">
+    <h2 class="sec">Questions</h2>
+    <details><summary>Where is my data stored?</summary><p>In this browser on this device, using local storage. Clearing site data removes it, so use the backup option in your profile if you want a copy.</p></details>
+    <details><summary>Can my teammates see my board?</summary><p>Not yet. Each person has their own board on their own device. Teammates you add are names you can assign tasks to, so you can plan work for the whole team.</p></details>
+    <details><summary>What does “Simulate teammates” do?</summary><p>Once you add teammates, you can switch on a demo that moves their cursors and cards around so you can see live presence and conflict warnings.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. There are no accounts to pay for and no ads.</p></details>
+  </section>
+</div>
+
+<section class="wrap" id="appView" hidden aria-labelledby="wsTitle">
+  <div class="ws-head">
+    <div><h2 id="wsTitle"></h2><p class="sub" id="wsSub"></p></div>
+    <div class="avatars" id="avatars" aria-label="People in this workspace"></div>
+  </div>
+  <div class="welcome" id="welcome" hidden>
+    <h3>Your board is ready</h3>
+    <p>Add your first task to get started. You can also add the people you work with from the Team button.</p>
+    <button class="btn primary" type="button" id="firstBtn">Add your first task</button>
+  </div>
+  <div class="dash" id="dash" aria-label="Progress dashboard"></div>
+  <div class="toolbar">
+    <label class="sr" for="q">Search tasks</label>
+    <input type="search" id="q" placeholder="Search tasks  ( / )" autocomplete="off">
+    <label class="sr" for="fWho">Filter by assignee</label>
+    <select id="fWho"></select>
+    <label class="sr" for="fPri">Filter by priority</label>
+    <select id="fPri"><option value="">All priorities</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select>
+    <span class="grow"></span>
+    <button class="btn" id="simBtn" type="button" aria-pressed="false" hidden>Simulate teammates</button>
+    <button class="btn primary" id="newBtn" type="button">+ New task <kbd>N</kbd></button>
+  </div>
+  <div class="boardwrap" id="boardWrap">
+    <div class="board" id="board" aria-label="Kanban board"></div>
+    <div class="cursors" id="cursors" aria-hidden="true"></div>
+  </div>
+  <div class="feed"><h3>Activity</h3><ul id="log" aria-live="polite"></ul></div>
+</section>
+</main>
+
+<footer><span>© 2026 Tandem</span><span>Built with HTML, CSS and JavaScript</span></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="taskForm" novalidate>
+    <h2 id="dlgTitle">New task</h2>
+    <label>Title<input type="text" id="fTitle" maxlength="80" required></label>
+    <label>Notes<textarea id="fDesc" rows="3" maxlength="240"></textarea></label>
+    <div class="row">
+      <label>Assignee<select id="fAssign"></select></label>
+      <label>Priority<select id="fPrio"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select></label>
+    </div>
+    <div class="row">
+      <label>Due date<input type="date" id="fDue"></label>
+      <label>Status<select id="fStatus"><option value="todo">To Do</option><option value="prog">In Progress</option><option value="done">Done</option></select></label>
+    </div>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="dlg-act"><button class="btn danger" type="button" id="delBtn">Delete</button><span class="grow"></span><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Save task</button></div>
+  </form>
+</dialog>
+
+<dialog id="teamDlg" aria-labelledby="teamTitle">
+  <div class="dform">
+    <h2 id="teamTitle">Your team</h2>
+    <p class="hint">Add the people you work with, then assign tasks to them.</p>
+    <ul class="tlist" id="teamList"></ul>
+    <form id="teamForm" class="inline" novalidate>
+      <label class="sr" for="tName">Teammate name</label>
+      <input type="text" id="tName" maxlength="30" placeholder="Teammate name" autocomplete="off">
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <p class="err" id="tErr" role="alert"></p>
+    <div class="dlg-act"><span class="grow"></span><button class="btn" type="button" data-close>Done</button></div>
+  </div>
+</dialog>
+
+<dialog id="profDlg" aria-labelledby="profTitle">
+  <form id="profForm" class="dform" novalidate>
+    <h2 id="profTitle">Your profile</h2>
+    <label>Name<input type="text" id="pName" maxlength="40" required></label>
+    <label>Email<input type="email" id="pEmail" maxlength="80"></label>
+    <label>Role<input type="text" id="pRole" maxlength="40"></label>
+    <label>Workspace name<input type="text" id="pWs" maxlength="40"></label>
+    <details><summary>Backup and restore</summary>
+      <p class="hint">Copy this text to keep a backup. To restore, paste a backup here and choose Restore.</p>
+      <textarea id="bk" rows="5" spellcheck="false" aria-label="Backup data"></textarea>
+      <div class="inline"><button class="btn" type="button" id="showBk">Show my backup</button><button class="btn" type="button" id="loadBk">Restore from text</button></div>
+    </details>
+    <p class="err" id="pErr" role="alert"></p>
+    <div class="dlg-act"><button class="btn danger" type="button" id="delProf">Delete profile</button><span class="grow"></span><button class="btn" type="button" data-close>Close</button><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
